@@ -8,12 +8,18 @@
 
 export const DB_CONFIG = {
   // Preencha com a URL e a chave anon/publishable do seu projeto Supabase
-  url: window.__SUPABASE_URL__ || '',
-  anonKey: window.__SUPABASE_ANON_KEY__ || ''
+  get url() {
+    return (typeof window !== 'undefined' && window.__SUPABASE_URL__) || '';
+  },
+  get anonKey() {
+    return (typeof window !== 'undefined' && window.__SUPABASE_ANON_KEY__) || '';
+  }
 };
 
 export function isCloudDbConfigured() {
-  return Boolean(DB_CONFIG.url && DB_CONFIG.anonKey);
+  const u = String(DB_CONFIG.url || '').trim();
+  const k = String(DB_CONFIG.anonKey || '').trim();
+  return Boolean(u && k && !k.endsWith('...'));
 }
 
 function getHeaders(extra = {}) {
